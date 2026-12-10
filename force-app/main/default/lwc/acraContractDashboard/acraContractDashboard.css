@@ -1,0 +1,32 @@
+:host {
+    display: block;
+}
+
+.slds-text-heading_large {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #0176d3;
+}
+
+.slds-text-heading_medium {
+    font-weight: 700;
+    color: #16325c;
+    border-bottom: 2px solid #0176d3;
+    padding-bottom: 8px;
+}
+
+.slds-m-top_large {
+    margin-top: 2rem;
+}
+
+.slds-p-around_medium {
+    border-radius: 8px;
+}
+
+lightning-card {
+    display: block;
+}
+
+p {
+    font-size: 14px;
+}

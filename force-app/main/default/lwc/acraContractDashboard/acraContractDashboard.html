@@ -1,0 +1,136 @@
+<template>
+    <lightning-card title="ACRA Contract Analysis Dashboard"
+                    icon-name="standard:dashboard">
+
+        <div class="slds-p-around_medium">
+
+            <!-- Navigation Buttons -->
+            <div class="slds-m-bottom_large">
+
+                <lightning-button
+                    label="View Risks"
+                    variant="brand"
+                    class="slds-m-right_small"
+                    onclick={handleViewRisks}>
+                </lightning-button>
+
+                <lightning-button
+                    label="View Clauses"
+                    variant="brand"
+                    class="slds-m-right_small"
+                    onclick={handleViewClauses}>
+                </lightning-button>
+
+                <lightning-button
+                    label="Ask AI"
+                    variant="neutral"
+                    onclick={handleAskAI}>
+                </lightning-button>
+
+            </div>
+
+            <!-- Risk Summary -->
+            <div class="risk-summary slds-m-bottom_large">
+
+                <h2 class="slds-text-heading_medium slds-m-bottom_medium">
+                    Risk Summary
+                </h2>
+
+                <div class="slds-grid slds-wrap slds-gutters">
+
+                    <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-4">
+                        <div class="slds-box slds-theme_error">
+                            <p>Critical Risks</p>
+                            <h2 class="slds-text-heading_large">
+                                {criticalCount}
+                            </h2>
+                        </div>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-4">
+                        <div class="slds-box slds-theme_warning">
+                            <p>High Risks</p>
+                            <h2 class="slds-text-heading_large">
+                                {highCount}
+                            </h2>
+                        </div>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-4">
+                        <div class="slds-box slds-theme_info">
+                            <p>Medium Risks</p>
+                            <h2 class="slds-text-heading_large">
+                                {mediumCount}
+                            </h2>
+                        </div>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-4">
+                        <div class="slds-box slds-theme_success">
+                            <p>Low Risks</p>
+                            <h2 class="slds-text-heading_large">
+                                {lowCount}
+                            </h2>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Contract Clauses -->
+            <div class="clause-section slds-m-bottom_large">
+
+                <h2 class="slds-text-heading_medium slds-m-bottom_small">
+                    Contract Clauses ({clauseCount})
+                </h2>
+
+                <template if:true={hasClauses}>
+                    <lightning-datatable
+                        key-field="Id"
+                        data={clauses}
+                        columns={clauseColumns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </template>
+
+            </div>
+
+            <!-- Compliance Checks -->
+            <div class="slds-m-bottom_large">
+
+                <h2 class="slds-text-heading_medium slds-m-bottom_small">
+                    Compliance Checks ({complianceCount})
+                </h2>
+
+                <template if:true={hasComplianceChecks}>
+                    <lightning-datatable
+                        key-field="Id"
+                        data={complianceChecks}
+                        columns={complianceColumns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </template>
+
+            </div>
+
+            <!-- AI Recommendations -->
+            <div>
+
+                <h2 class="slds-text-heading_medium slds-m-bottom_small">
+                    AI Recommendations ({recommendationCount})
+                </h2>
+
+                <template if:true={hasRecommendations}>
+                    <lightning-datatable
+                        key-field="Id"
+                        data={recommendations}
+                        columns={recommendationColumns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </template>
+
+            </div>
+
+        </div>
+    </lightning-card>
+</template>

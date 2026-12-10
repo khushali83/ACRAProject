@@ -1,0 +1,35 @@
+<template>
+    <lightning-card title="ACRA Contract Upload" icon-name="standard:contract">
+        <div class="slds-p-around_medium">
+
+            <lightning-file-upload
+                label="Upload Contract (PDF/DOC/DOCX)"
+                name="contractUploader"
+                accept={acceptedFormats}
+                record-id={recordId}
+                onuploadfinished={handleUploadFinished}>
+            </lightning-file-upload>
+
+            <template if:true={fileName}>
+                <p class="slds-m-top_medium">
+                    Uploaded File: {fileName}
+                </p>
+            </template>
+
+            <lightning-button
+                class="slds-m-top_medium"
+                label="Analyze Contract"
+                variant="brand"
+                onclick={handleAnalyze}
+                disabled={disableAnalyze}>
+            </lightning-button>
+
+            <template if:true={isLoading}>
+                <lightning-spinner
+                    alternative-text="Analyzing contract">
+                </lightning-spinner>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>
