@@ -46,3 +46,23 @@ $RECYCLE.BIN/
 **/__pycache__/
 **/.venv/
 **/venv/
+
+# Salesforce authentication and local data
+.sf/
+.sfdx/
+
+# Environment variables and secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Dependencies and generated files
+node_modules/
+coverage/
+*.log
+
+# Editor and operating system files
+.vscode/
+.DS_Store
+Thumbs.db
